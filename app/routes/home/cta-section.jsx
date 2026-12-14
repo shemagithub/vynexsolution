@@ -4,13 +4,11 @@ import { Heading } from '~/components/heading';
 import { Section } from '~/components/section';
 import { Text } from '~/components/text';
 import { Transition } from '~/components/transition';
-import { useLanguage } from '~/components/language-provider/language-provider';
 import { useState } from 'react';
 import styles from './cta-section.module.css';
 
 export function CtaSection({ id, sectionRef, visible }) {
   const [focused, setFocused] = useState(false);
-  const { t } = useLanguage();
   const titleId = `${id}-title`;
 
   return (
@@ -28,17 +26,17 @@ export function CtaSection({ id, sectionRef, visible }) {
         {({ visible: isVisible }) => (
           <div className={styles.content} data-visible={isVisible}>
             <Heading className={styles.title} level={3} as="h2" id={titleId}>
-              <DecoderText text={t.cta.title} start={isVisible} delay={300} />
+              <DecoderText text="Ready to build something great?" start={isVisible} delay={300} />
             </Heading>
             <Text className={styles.description} size="l" as="p">
-              {t.cta.description}
+              Tell us about your project and we will get back to you within 48 hours.
             </Text>
             <div className={styles.buttons}>
               <Button href="/quote" icon="send" iconHoverShift>
-                {t.cta.quote}
+                Get a quote
               </Button>
               <Button secondary href="/contact" icon="arrow-right" iconEnd iconHoverShift>
-                {t.cta.contact}
+                Contact us
               </Button>
             </div>
           </div>

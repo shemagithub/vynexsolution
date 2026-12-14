@@ -37,7 +37,7 @@ export function ServicesSection({ id, sectionRef, visible, homeServices = [] }) 
                 <DecoderText text="Our Services" start={isVisible} delay={300} />
               </Heading>
               <Text className={styles.subtitle} data-visible={isVisible} size="l" as="p">
-                End-to-end solutions for web, mobile, IoT, and digital growth.
+                Web development, mobile apps, SEO, hosting, payment & messaging gateways, embedded systems, and automation.
               </Text>
             </header>
             <div className={styles.grid}>

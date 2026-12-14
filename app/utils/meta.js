@@ -51,7 +51,7 @@ export function baseMeta({
     { property: 'twitter:card', content: 'summary_large_image' },
     { property: 'twitter:description', content: description },
     { property: 'twitter:title', content: titleText },
-    { property: 'twitter:site', content: twitter || `@${config.instagram || 'vynexsolutions'}` },
+    { property: 'twitter:site', content: twitter || `@${config.instagram || 'embedixe'}` },
     { property: 'twitter:image', content: ogImage },
   ];
 

@@ -10,8 +10,6 @@ import { cssProps, msToNum, numToMs } from '~/utils/style';
 import { NavToggle } from './nav-toggle';
 import { ThemeToggle } from './theme-toggle';
 import themeToggleStyles from './theme-toggle.module.css';
-import { LangToggle } from './lang-toggle';
-import { useLanguage } from '~/components/language-provider/language-provider';
 import { navLinks, getSocialLinks } from './nav-data';
 import config from '~/config.json';
 import styles from './navbar.module.css';
@@ -22,7 +20,6 @@ export const Navbar = ({ siteConfig = config }) => {
   const [target, setTarget] = useState();
   const [scrolled, setScrolled] = useState(false);
   const { theme } = useTheme();
-  const { t } = useLanguage();
   const location = useLocation();
   const headerRef = useRef();
   const scrollToHash = useScrollToHash();
@@ -207,7 +204,7 @@ export const Navbar = ({ siteConfig = config }) => {
       </div>
       <nav className={styles.nav}>
         <div className={styles.navList}>
-          {navLinks.map(({ label, pathname, key }) => (
+          {navLinks.map(({ label, pathname }) => (
             <RouterLink
               unstable_viewTransition
               prefetch="intent"
@@ -218,17 +215,16 @@ export const Navbar = ({ siteConfig = config }) => {
               aria-current={getCurrent(pathname)}
               onClick={handleNavItemClick}
             >
-              {t.nav[key] || label}
+              {label}
             </RouterLink>
           ))}
         </div>
         <NavbarIcons desktop siteConfig={siteConfig} />
-        <LangToggle />
       </nav>
       <Transition unmount in={menuOpen} timeout={msToNum(tokens.base.durationL)}>
         {({ visible, nodeRef }) => (
           <nav className={styles.mobileNav} data-visible={visible} ref={nodeRef}>
-            {navLinks.map(({ label, pathname, key }, index) => (
+            {navLinks.map(({ label, pathname }, index) => (
               <RouterLink
                 unstable_viewTransition
                 prefetch="intent"
@@ -244,11 +240,10 @@ export const Navbar = ({ siteConfig = config }) => {
                   ),
                 })}
               >
-                {t.nav[key] || label}
+                {label}
               </RouterLink>
             ))}
             <NavbarIcons siteConfig={siteConfig} />
-            <LangToggle isMobile />
           </nav>
         )}
       </Transition>

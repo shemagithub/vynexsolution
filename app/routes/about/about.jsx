@@ -34,13 +34,13 @@ export const meta = ({ data }) => {
     title: data?.page?.headerTitle || 'About Us — Systems Design & Engineering',
     description:
       data?.page?.headerDescription ||
-      'Learn about Vynex Solutions — website development, systems design, mobile apps, and smart systems in Rwanda.',
+      'Learn about EMBEDIXE — web development, mobile apps, SEO, hosting, payment and messaging gateways, embedded systems, and automation in Rwanda.',
     pathname: '/about',
     keywords: [
       'systems design company',
       'web development agency Rwanda',
       'software engineers Kigali',
-      'about Vynex Solutions',
+      'about EMBEDIXE',
     ],
   });
 };

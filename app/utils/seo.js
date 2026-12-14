@@ -36,20 +36,19 @@ export function organizationJsonLd() {
       addressCountry: 'RW',
     },
     sameAs: [
-      config.github ? `https://github.com/${config.github}` : null,
-      config.linkedin ? `https://www.linkedin.com/company/${config.linkedin}` : null,
       config.instagram ? `https://www.instagram.com/${config.instagram}` : null,
     ].filter(Boolean),
     knowsAbout: [
-      'Website development',
       'Web development',
-      'Systems design',
-      'Software development',
       'Mobile app development',
+      'SEO optimization',
+      'Website hosting',
+      'Payment gateway integration',
+      'SMS notification gateway',
+      'Email notification gateway',
+      'Embedded system design',
+      'Automation system design',
       'IoT systems',
-      'Smart systems',
-      'UI/UX design',
-      'SEO',
     ],
   };
 }
@@ -61,7 +60,7 @@ export function websiteJsonLd() {
     name: config.name,
     url: `${siteUrl}/`,
     description:
-      'Website development, systems design, mobile apps, IoT and smart systems by Vynex Solutions.',
+      'Web development, mobile apps, SEO, hosting, payment and messaging gateways, embedded systems, and automation by EMBEDIXE.',
     publisher: {
       '@type': 'Organization',
       name: config.name,
@@ -82,7 +81,7 @@ export function professionalServiceJsonLd() {
     url: `${siteUrl}/`,
     image: `${siteUrl}/social-image.png`,
     description:
-      'Vynex Solutions provides website development, systems design, custom software, mobile apps, IoT, and smart systems.',
+      'EMBEDIXE provides web development, mobile apps, SEO, hosting, payment gateway integration, SMS and email notification gateways, embedded system design, and automation systems.',
     areaServed: ['RW', 'Africa', 'Worldwide'],
     address: {
       '@type': 'PostalAddress',
@@ -100,16 +99,8 @@ export function professionalServiceJsonLd() {
           '@type': 'Offer',
           itemOffered: {
             '@type': 'Service',
-            name: 'Website development',
-            description: 'Custom websites and web applications for businesses.',
-          },
-        },
-        {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: 'Systems design',
-            description: 'Business systems, SaaS platforms, and software architecture.',
+            name: 'Web development',
+            description: 'Custom websites, web apps, and business systems.',
           },
         },
         {
@@ -124,8 +115,24 @@ export function professionalServiceJsonLd() {
           '@type': 'Offer',
           itemOffered: {
             '@type': 'Service',
-            name: 'IoT and smart systems',
-            description: 'IoT devices, sensors, automation, and embedded solutions.',
+            name: 'SEO and hosting',
+            description: 'Search optimization, hosting, domains, SSL, and maintenance.',
+          },
+        },
+        {
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: 'Payment, SMS and email gateways',
+            description: 'Payment, SMS, and email notification gateway integrations.',
+          },
+        },
+        {
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: 'Embedded and automation systems',
+            description: 'Embedded system design, automation, IoT, and monitoring dashboards.',
           },
         },
       ],

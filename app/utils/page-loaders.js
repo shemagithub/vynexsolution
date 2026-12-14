@@ -45,7 +45,7 @@ export async function loadAboutPageData(env) {
   const [about, siteConfig] = await Promise.all([getAbout(env), getSiteConfig(env)]);
 
   return {
-    page: about.page,
+    page: about.page || aboutPage,
     team: about.team,
     technologies: about.technologies,
     values: about.values,
@@ -59,7 +59,7 @@ export async function loadPortfolioPageData(env) {
   const content = await getContent(env);
 
   return {
-    projects: content.projects.map(project => resolveProjectMedia(project, apiUrl)),
+    projects: (content.projects || []).map(project => resolveProjectMedia(project, apiUrl)),
     filterCategories: content.filterCategories,
     _source: content._source,
   };

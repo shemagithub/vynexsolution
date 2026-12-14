@@ -83,7 +83,14 @@ function staticAboutPayload() {
 export async function getAbout(env) {
   try {
     const data = await apiRequest('/about', env);
-    return { ...data, _source: 'api' };
+    const fallback = staticAboutPayload();
+    return {
+      page: data.page || fallback.page,
+      team: data.team?.length ? data.team : fallback.team,
+      technologies: data.technologies?.length ? data.technologies : fallback.technologies,
+      values: data.values?.length ? data.values : fallback.values,
+      _source: 'api',
+    };
   } catch (error) {
     if (typeof console !== 'undefined') {
       console.warn('[api] getAbout fallback:', error.message);
@@ -92,11 +99,41 @@ export async function getAbout(env) {
   }
 }
 
+function withStaticFallbacks(data = {}) {
+  const staticPayload = getStaticContent();
+  return {
+    ...staticPayload,
+    ...data,
+    projects: data.projects?.length ? data.projects : staticPayload.projects,
+    serviceCategories: data.serviceCategories?.length
+      ? data.serviceCategories
+      : staticPayload.serviceCategories,
+    homeServices: data.homeServices?.length ? data.homeServices : staticPayload.homeServices,
+    testimonials: data.testimonials?.length ? data.testimonials : staticPayload.testimonials,
+    pricingPackages: data.pricingPackages?.length
+      ? data.pricingPackages
+      : staticPayload.pricingPackages,
+    team: data.team?.length ? data.team : staticPayload.team,
+    technologies: data.technologies?.length ? data.technologies : staticPayload.technologies,
+    values: data.values?.length ? data.values : staticPayload.values,
+    projectTypes: data.projectTypes?.length ? data.projectTypes : staticPayload.projectTypes,
+    budgetRanges: data.budgetRanges?.length ? data.budgetRanges : staticPayload.budgetRanges,
+    filterCategories: data.filterCategories?.length
+      ? data.filterCategories
+      : staticPayload.filterCategories,
+    homeAbout: data.homeAbout || staticPayload.homeAbout,
+    siteConfig: resolveSiteConfigLogos(
+      mergeSiteConfig(data.siteConfig || {}),
+      getApiUrl()
+    ),
+  };
+}
+
 export async function getContent(env) {
   try {
     const data = await apiRequest('/content', env);
     return {
-      ...data,
+      ...withStaticFallbacks(data),
       siteConfig: resolveSiteConfigLogos(mergeSiteConfig(data.siteConfig), getApiUrl(env)),
       _source: 'api',
     };
@@ -152,9 +189,11 @@ export async function getArticles(env) {
 export async function getServices(env) {
   try {
     const data = await apiRequest('/services', env);
+    const categories = Array.isArray(data.serviceCategories) ? data.serviceCategories : [];
+    const homeServices = Array.isArray(data.homeServices) ? data.homeServices : [];
     return {
-      serviceCategories: Array.isArray(data.serviceCategories) ? data.serviceCategories : [],
-      homeServices: Array.isArray(data.homeServices) ? data.homeServices : [],
+      serviceCategories: categories.length ? categories : staticContent.serviceCategories || [],
+      homeServices: homeServices.length ? homeServices : staticContent.homeServices || [],
       _source: 'api',
     };
   } catch (error) {

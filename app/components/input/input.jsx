@@ -21,6 +21,9 @@ export const Input = ({
   type = 'text',
   onChange,
   name,
+  min,
+  max,
+  step,
   ...rest
 }) => {
   const [focused, setFocused] = useState(false);
@@ -31,8 +34,12 @@ export const Input = ({
   const labelId = `${inputId}-label`;
   const errorId = `${inputId}-error`;
   const isPassword = type === 'password';
+  const isDate = type === 'date';
   const InputElement = multiline ? TextArea : 'input';
   const inputType = isPassword ? (passwordVisible ? 'text' : 'password') : type;
+  const hasValue = value !== undefined && value !== null && String(value).length > 0;
+  // Native date inputs always show a browser placeholder, so keep the label floated.
+  const labelRaised = focused || hasValue || isDate;
 
   const handleBlur = event => {
     setFocused(false);
@@ -47,6 +54,7 @@ export const Input = ({
       className={classes(styles.container, className)}
       data-error={!!error}
       data-password={isPassword || undefined}
+      data-type={type}
       style={style}
       {...rest}
     >
@@ -54,7 +62,7 @@ export const Input = ({
         <label
           className={styles.label}
           data-focused={focused}
-          data-filled={!!value}
+          data-filled={labelRaised}
           id={labelId}
           htmlFor={inputId}
         >
@@ -74,6 +82,10 @@ export const Input = ({
           maxLength={maxLength}
           type={inputType}
           name={name}
+          min={min}
+          max={max}
+          step={step}
+          data-empty={isDate && !hasValue ? 'true' : undefined}
         />
         {isPassword && (
           <button

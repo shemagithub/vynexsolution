@@ -12,21 +12,11 @@ export const navLinks = [
 export function getSocialLinks(siteConfig = config) {
   return [
     {
-      label: 'LinkedIn',
-      url: `https://www.linkedin.com/company/${siteConfig.linkedin || config.linkedin}`,
-      icon: 'linkedin',
-    },
-    {
-      label: 'Github',
-      url: `https://github.com/${siteConfig.github || config.github}`,
-      icon: 'github',
-    },
-    {
       label: 'Instagram',
       url: `https://www.instagram.com/${siteConfig.instagram || config.instagram}`,
       icon: 'instagram',
     },
-  ];
+  ].filter(link => Boolean(link.url));
 }
 
 /** @deprecated Use getSocialLinks(siteConfig) instead */

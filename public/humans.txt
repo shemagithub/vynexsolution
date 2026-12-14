@@ -1,4 +1,4 @@
-Vynex Solutions
+EMBEDIXE
 Kigali, Rwanda
 
 The humans.txt file explains the team, technology,
@@ -8,11 +8,13 @@ _______________________________________________________________________________
 
 TEAM | IKIPE
 
-Vynex Solutions
-Website development, systems design, mobile apps,
-IoT and smart systems for growing businesses
+EMBEDIXE
+Web development, mobile apps, SEO, hosting,
+payment & messaging gateways, embedded systems,
+and automation for growing businesses
 
-info@vynexsoultions.com
+embedixe@korasmart.com
+https://www.instagram.com/embedixe
 https://vynexsoultions.com
 
 _______________________________________________________________________________
@@ -21,7 +23,6 @@ TECHNOLOGY | ITECHNOLOGY
 
 React
 Remix
-Three.js
 Framer Motion
 Node.js
 MySQL

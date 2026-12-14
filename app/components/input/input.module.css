@@ -52,14 +52,34 @@
 
     &[type='date'] {
       color-scheme: light dark;
-      min-height: 48px;
+      min-height: 56px;
+      padding-top: calc(var(--spaceL) + var(--spaceM));
       font-size: max(16px, var(--inputFontSize));
+      color: var(--textBody);
+    }
+
+    /* Empty date: mute native dd/mm/yyyy so it doesn't fight the label */
+    &[type='date'][data-empty='true'] {
+      color: color-mix(in lab, var(--text) 45%, transparent);
+    }
+
+    &[type='date'][data-empty='true']::-webkit-datetime-edit {
+      color: color-mix(in lab, var(--text) 45%, transparent);
+    }
+
+    &[type='date']:not([data-empty='true'])::-webkit-datetime-edit {
+      color: var(--textBody);
     }
 
     &[type='date']::-webkit-calendar-picker-indicator {
       cursor: pointer;
-      opacity: 0.7;
+      opacity: 0.75;
       touch-action: manipulation;
+      margin-left: var(--spaceS);
+    }
+
+    .container[data-type='date'] & {
+      padding-top: calc(var(--spaceL) + var(--spaceM));
     }
 
     @media (--mediaMobile) {
@@ -142,8 +162,12 @@
     cursor: text;
     transform-origin: top left;
     transition: color var(--durationM) ease;
-    max-width: 100%;
+    max-width: calc(100% - 40px);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
     pointer-events: none;
+    z-index: 1;
 
     @media (--mediaMobile) {
       top: var(--spaceM);
@@ -162,6 +186,24 @@
       @media (--mediaMobile) {
         transform: scale(0.8) translateY(calc(var(--spaceM) * -1));
       }
+    }
+  }
+
+  .container[data-type='date'] {
+    .content {
+      min-height: 56px;
+      align-items: center;
+    }
+
+    .label {
+      top: 0;
+      transform: scale(0.8) translateY(0);
+      color: color-mix(in lab, var(--text) 54%, transparent);
+    }
+
+    .input {
+      padding-top: calc(var(--spaceL) + 4px);
+      padding-bottom: var(--spaceS);
     }
   }
 

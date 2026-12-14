@@ -1,102 +1,59 @@
-# Vynex Solutions
+# EMBEDIXE
 
-Official website and CMS for **Vynex Solutions** — a Kigali-based tech agency building web apps, mobile apps, IoT systems, and smart automation.
+Technology company site and CMS — web development, mobile apps, SEO, hosting, payment gateways, SMS/email notifications, embedded systems, and automation.
 
 ## Stack
 
 | Layer | Tech |
 |-------|------|
-| Frontend | Remix 2, React 18, Vite, Framer Motion, Three.js |
+| Frontend | Remix 2, React 18, Vite (static SPA for Vercel / cPanel) |
 | Backend | Express, MySQL, JWT auth |
-| Admin | Remix `/admin` portal (content, mail, quotes, settings) |
-| Deploy | Cloudflare Pages or cPanel static SPA |
+| Admin | `/admin` portal |
+| Hosting | Frontend → Vercel · Backend → cPanel (`backend.peniel-quetravels.com`) |
+
+## Contact
+
+- Email: embedixe@korasmart.com
+- Phone / WhatsApp: +2507889888268
+- Instagram: [embedixe](https://www.instagram.com/embedixe)
 
 ## Quick start
 
-### 1. Backend (API + MySQL)
+### Backend
 
 ```bash
-# Start MySQL + API with Docker
-docker compose up -d
-
-# Or run MySQL yourself, then:
 cd backend
-cp .env.example .env   # edit DB credentials
+cp .env.example .env
 npm install
 npm run db:setup
-npm run seed
-npm run dev            # http://localhost:4000
+npm run seed   # or FORCE_RESEED=1 npm run seed
+npm run dev    # http://localhost:4000
 ```
 
-Default admin (change in production):
-
-- Email: `admin@vynexsolutions.com`
-- Password: `admin123` (or `ADMIN_PASSWORD` from env)
-
-### 2. Frontend
+cPanel package:
 
 ```bash
-cp .dev.vars.example .dev.vars   # API_URL=http://localhost:4000
+npm run build:backend:cpanel
+# Upload deploy/embedixe-backend-cpanel.zip → extract → follow CPANEL-SETUP.txt
+```
+
+### Frontend
+
+```bash
+cp .dev.vars.example .dev.vars
+# API_URL=http://localhost:4000
 npm install
-npm run dev                      # http://localhost:7777
+npm run dev    # http://localhost:7777
 ```
 
-### 3. Useful scripts
+Production API:
 
 ```bash
-npm run backend:dev      # Express API
-npm run backend:seed     # Re-seed CMS content
-npm run build            # Cloudflare / Remix build
-npm run build:cpanel     # Static SPA for cPanel
+API_URL=https://backend.peniel-quetravels.com
 ```
 
-## Site pages
-
-- `/` — Home
-- `/services`, `/portfolio`, `/pricing`, `/about`
-- `/articles`, `/contact`, `/quote`
-- `/projects/:slug` — Project detail
-- `/admin` — CMS login
-
-## Configuration
-
-Brand and contact defaults live in:
-
-- `app/config.json` — frontend fallbacks
-- Backend seed: `backend/src/data/seed-data.js`
-- Runtime site settings: Admin → Settings (stored in MySQL)
-
-Environment:
-
-- Frontend: `.dev.vars` / Wrangler vars (`SITE_URL`, `API_URL`)
-- Backend: `backend/.env` (see `.env.example`)
-
-## Deploy
-
-**Cloudflare Pages**
-
-```bash
-npm run deploy
-```
-
-**cPanel**
-
-```bash
-npm run build:cpanel
-# Upload build/client (or use .cpanel.yml after setting DEPLOYPATH)
-```
-
-**Cloudflare Pages / cPanel**
-
-Set frontend `API_URL` to:
-
-```bash
-API_URL=https://backend.vynexsoultions.com
-```
-
-Point the backend `CORS_ORIGIN` at your live domain (`https://vynexsoultions.com`).
-
+Vercel deploy uses `npm run build:cpanel` → `build/client`.
 
 ## License
 
-Private — Vynex Solutions. Built on an open Remix portfolio foundation.
+Private — EMBEDIXE.

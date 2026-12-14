@@ -197,17 +197,24 @@ export const Quote = () => {
                 ))}
               </select>
             </div>
-            <Input
-              className={styles.input}
+            <div
+              className={styles.selectWrapper}
               data-status={status}
               style={getDelay(tokens.base.durationS, initDelay, 0.5)}
-              autoComplete="off"
-              label="Deadline (optional)"
-              name="deadline"
-              type="date"
-              min={minDate || undefined}
-              {...deadline}
-            />
+            >
+              <label className={styles.selectLabel} htmlFor="deadline">
+                Deadline (optional)
+              </label>
+              <input
+                id="deadline"
+                className={styles.dateInput}
+                type="date"
+                name="deadline"
+                autoComplete="off"
+                min={minDate || undefined}
+                {...deadline}
+              />
+            </div>
             <Input
               required
               multiline

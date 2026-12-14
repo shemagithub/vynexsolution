@@ -2,7 +2,13 @@ import { fileURLToPath } from 'url';
 import { pool } from './pool.js';
 import { ensureDatabase } from './ensure-database.js';
 
-export { runSchemaSql, seedIfEmpty, ensureDatabase } from './ensure-database.js';
+export {
+  runSchemaSql,
+  seedIfEmpty,
+  ensureDatabase,
+  forceReseedContent,
+  ensureBrandSettings,
+} from './ensure-database.js';
 
 async function seed() {
   await ensureDatabase();

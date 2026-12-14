@@ -1,127 +1,128 @@
 {
   "defaultKeywords": [
-    "website development",
+    "EMBEDIXE",
     "web development",
-    "systems design",
-    "software development",
+    "website development",
     "mobile app development",
+    "SEO optimization",
+    "website hosting",
+    "payment gateway integration",
+    "SMS gateway",
+    "email notification gateway",
+    "embedded system design",
+    "automation system design",
     "IoT systems",
-    "smart systems",
-    "embedded systems",
-    "UI UX design",
-    "Kigali web developer",
-    "Rwanda software company",
-    "business systems",
-    "custom web applications",
-    "digital transformation"
+    "Kigali tech company",
+    "Rwanda software company"
   ],
   "pages": {
     "/": {
       "path": "/",
-      "title": "Website Development, Systems Design & IoT",
-      "description": "Vynex Solutions designs and builds websites, custom software, mobile apps, IoT, and smart systems. Systems design and web development for businesses in Kigali, Rwanda and beyond.",
+      "title": "Web, Mobile, Hosting, Payments & Embedded Systems",
+      "description": "EMBEDIXE provides web development, mobile apps, SEO, hosting, payment gateway integration, SMS and email notifications, embedded system design, and automation systems in Kigali, Rwanda.",
       "keywords": [
-        "website development",
+        "EMBEDIXE",
         "web development",
-        "systems design",
         "mobile app development",
-        "IoT systems",
-        "smart systems",
-        "software company Kigali"
+        "SEO optimization",
+        "hosting",
+        "payment gateway",
+        "embedded systems",
+        "automation systems"
       ],
       "priority": "1.0",
       "changefreq": "weekly"
     },
     "/services": {
       "path": "/services",
-      "title": "Web Development, Mobile Apps & IoT Services",
-      "description": "Professional services from Vynex Solutions: website development, systems design, software platforms, mobile apps, IoT & embedded systems, SEO, and UI/UX design.",
+      "title": "Services — Web, Mobile, Gateways & Automation",
+      "description": "EMBEDIXE services: web development, mobile apps, SEO, hosting, payment gateways, SMS/email notification gateways, embedded system design, and automation system design.",
       "keywords": [
         "web development services",
-        "website development",
-        "systems design",
         "mobile app development",
-        "IoT development",
-        "SEO services"
+        "SEO services",
+        "payment gateway integration",
+        "SMS gateway integration",
+        "embedded system design",
+        "automation system design"
       ],
       "priority": "0.9",
       "changefreq": "monthly"
     },
     "/portfolio": {
       "path": "/portfolio",
-      "title": "Portfolio — Web, Mobile & Smart Systems",
-      "description": "See Vynex Solutions portfolio: website development, web applications, mobile products, and IoT / smart systems delivered for clients.",
+      "title": "Portfolio — Live Client Projects",
+      "description": "Explore EMBEDIXE portfolio: websites and digital products delivered for tourism, fintech, hospitality, NGOs, and more.",
       "keywords": [
         "web development portfolio",
         "website projects",
-        "mobile app portfolio",
-        "IoT projects",
-        "systems design case studies"
+        "client websites Rwanda",
+        "EMBEDIXE portfolio"
       ],
       "priority": "0.8",
       "changefreq": "weekly"
     },
     "/pricing": {
       "path": "/pricing",
-      "title": "Pricing — Websites, Systems & IoT",
-      "description": "Clear pricing for website development, business systems design, mobile apps, and IoT solutions from Vynex Solutions.",
+      "title": "Pricing — Websites, Apps & Smart Systems",
+      "description": "Clear packages from EMBEDIXE for websites, business platforms, payment/SMS integrations, and embedded or automation systems.",
       "keywords": [
         "website development pricing",
-        "web development cost",
-        "business systems pricing",
-        "IoT solution packages"
+        "mobile app cost",
+        "payment gateway integration pricing",
+        "automation system quote"
       ],
       "priority": "0.7",
       "changefreq": "monthly"
     },
     "/about": {
       "path": "/about",
-      "title": "About Us — Systems Design & Engineering",
-      "description": "Learn about Vynex Solutions — our team, values, and approach to website development, systems design, mobile apps, and smart systems in Rwanda.",
+      "title": "About EMBEDIXE",
+      "description": "Learn about EMBEDIXE — web development, mobile apps, SEO, hosting, payment and messaging gateways, embedded systems, and automation in Rwanda.",
       "keywords": [
-        "systems design company",
+        "about EMBEDIXE",
+        "tech company Kigali",
         "web development agency Rwanda",
-        "software engineers Kigali",
-        "about Vynex Solutions"
+        "embedded systems company"
       ],
       "priority": "0.7",
       "changefreq": "monthly"
     },
     "/articles": {
       "path": "/articles",
-      "title": "Blog — Web Development & Systems Design",
-      "description": "Articles on website development, systems design, software engineering, mobile apps, IoT, and product delivery from Vynex Solutions.",
+      "title": "Blog — Product, Integrations & Systems",
+      "description": "Articles from EMBEDIXE on web apps, payments, notifications, embedded systems, and shipping reliable digital products.",
       "keywords": [
         "web development blog",
-        "systems design articles",
-        "IoT insights",
-        "software engineering tips"
+        "payment integration tips",
+        "embedded systems insights",
+        "automation design"
       ],
       "priority": "0.8",
       "changefreq": "weekly"
     },
     "/contact": {
       "path": "/contact",
-      "title": "Contact — Start Your Web or Systems Project",
-      "description": "Contact Vynex Solutions for website development, systems design, mobile apps, or IoT projects. Reach us by email or WhatsApp from Kigali, Rwanda.",
+      "title": "Contact EMBEDIXE",
+      "description": "Contact EMBEDIXE for web development, mobile apps, SEO, hosting, payment gateways, SMS/email notifications, or embedded and automation projects.",
       "keywords": [
-        "contact web developer",
-        "hire systems designer",
-        "website development Rwanda",
-        "IoT consultants Kigali"
+        "contact EMBEDIXE",
+        "hire web developer Rwanda",
+        "payment gateway developer",
+        "embedded systems consultant Kigali"
       ],
       "priority": "0.8",
       "changefreq": "monthly"
     },
     "/quote": {
       "path": "/quote",
-      "title": "Request a Quote — Web & Systems Projects",
-      "description": "Request a custom quote for website development, systems design, mobile applications, or IoT / smart systems from Vynex Solutions.",
+      "title": "Request a Quote — EMBEDIXE",
+      "description": "Request a custom quote from EMBEDIXE for websites, mobile apps, hosting, payment gateways, SMS/email notifications, embedded systems, or automation.",
       "keywords": [
         "website development quote",
-        "systems design estimate",
-        "custom software quote",
-        "IoT project quote"
+        "mobile app quote",
+        "payment gateway integration quote",
+        "automation system quote"
       ],
       "priority": "0.7",
       "changefreq": "monthly"

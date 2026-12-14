@@ -221,6 +221,33 @@
   }
 }
 
+.dateInput {
+  width: 100%;
+  max-width: 100%;
+  min-height: 48px;
+  font-family: var(--fontStack);
+  font-size: max(16px, var(--fontSizeBodyM));
+  color: var(--textBody);
+  color-scheme: light dark;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid color-mix(in lab, var(--textLight) 30%, transparent);
+  border-radius: 0;
+  padding: var(--spaceS) 0;
+  outline: none;
+  touch-action: manipulation;
+
+  &:focus {
+    border-bottom-color: var(--primary);
+  }
+
+  &::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+    opacity: 0.75;
+    margin-left: var(--spaceS);
+  }
+}
+
 .botkiller {
   display: none;
 }

@@ -45,8 +45,8 @@ services:
       # Prefer MAIL_PASS from backend/.env / host environment — do not commit secrets
       MAIL_PASS: ${MAIL_PASS:-}
       MAIL_FROM_NAME: Vynex Solutions
-      MAIL_NOTIFY_TO: info@vynexsoultions.com
-      SITE_EMAIL: info@vynexsoultions.com
+      MAIL_NOTIFY_TO: embedixe@korasmart.com
+      SITE_EMAIL: embedixe@korasmart.com
       SITE_URL: https://vynexsoultions.com
       MAIL_TLS_REJECT_UNAUTHORIZED: "false"
     depends_on:

@@ -1,15 +1,16 @@
 {
-  "name": "vynex-solutions",
-  "homepage": "https://vynexsolutions.com",
-  "description": "Official website and CMS for Vynex Solutions — web, mobile, IoT & smart systems",
+  "name": "embedixe",
+  "homepage": "https://vynexsoultions.com",
+  "description": "EMBEDIXE — web, mobile, SEO, hosting, payments, SMS/email gateways, embedded & automation systems",
   "repository": "https://github.com/vynexsolutions/website.git",
-  "author": "Vynex Solutions",
+  "author": "EMBEDIXE",
   "sideEffects": false,
   "type": "module",
   "scripts": {
     "build": "remix vite:build",
     "build:cpanel": "node scripts/build-cpanel.cjs",
     "build:backend:cpanel": "node scripts/build-backend-cpanel.cjs",
+    "zip:backend": "npm run build:backend:cpanel",
     "dev": "node ./scripts/dev.cjs && remix vite:dev",
     "start": "wrangler pages dev ./build/client",
     "postinstall": "node ./scripts/draco.cjs",
@@ -20,6 +21,7 @@
     "backend:install": "cd backend && npm install",
     "backend:dev": "cd backend && npm run dev",
     "backend:seed": "cd backend && npm run seed",
+    "backend:reseed": "cd backend && FORCE_RESEED=1 npm run seed",
     "backend:start": "cd backend && npm start"
   },
   "dependencies": {

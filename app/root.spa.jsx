@@ -17,7 +17,6 @@ import { Error } from '~/layouts/error';
 import { VisuallyHidden } from '~/components/visually-hidden';
 import { Navbar } from '~/layouts/navbar';
 import { Progress } from '~/components/progress';
-import { LanguageProvider } from '~/components/language-provider/language-provider';
 import { WhatsAppButton } from '~/components/whatsapp-button/whatsapp-button';
 import { SiteConfigProvider } from '~/components/site-config-provider';
 import { SiteBrandingHead } from '~/components/site-branding-head';
@@ -71,9 +70,9 @@ export const links = () => [
   },
   { rel: 'manifest', href: '/manifest.json' },
   { rel: 'icon', href: '/favicon.ico' },
-  { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' },
+  { rel: 'icon', href: '/favicon.png', type: 'image/png' },
   { rel: 'shortcut_icon', href: '/shortcut.png', type: 'image/png', sizes: '64x64' },
-  { rel: 'apple-touch-icon', href: '/icon-256.png', sizes: '256x256' },
+  { rel: 'apple-touch-icon', href: '/logo.png', sizes: '180x180' },
   { rel: 'author', href: '/humans.txt', type: 'text/plain' },
 ];
 
@@ -146,23 +145,21 @@ export default function App() {
       <body data-theme={activeTheme} suppressHydrationWarning>
         <ThemeProvider theme={activeTheme} toggleTheme={toggleTheme}>
           <SiteConfigProvider value={siteConfig}>
-            <LanguageProvider>
-              <Progress />
-              <VisuallyHidden showOnFocus as="a" className={styles.skip} href="#main-content">
-                Skip to main content
-              </VisuallyHidden>
-              {!isAdmin && <Navbar siteConfig={siteConfig} />}
-              <main
-                id="main-content"
-                className={styles.container}
-                tabIndex={-1}
-                data-loading={state === 'loading'}
-                data-admin={isAdmin || undefined}
-              >
-                <Outlet />
-              </main>
-              {!isAdmin && <WhatsAppButton />}
-            </LanguageProvider>
+            <Progress />
+            <VisuallyHidden showOnFocus as="a" className={styles.skip} href="#main-content">
+              Skip to main content
+            </VisuallyHidden>
+            {!isAdmin && <Navbar siteConfig={siteConfig} />}
+            <main
+              id="main-content"
+              className={styles.container}
+              tabIndex={-1}
+              data-loading={state === 'loading'}
+              data-admin={isAdmin || undefined}
+            >
+              <Outlet />
+            </main>
+            {!isAdmin && <WhatsAppButton />}
           </SiteConfigProvider>
         </ThemeProvider>
         <ScrollRestoration />

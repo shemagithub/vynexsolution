@@ -181,6 +181,75 @@ export async function seedIfEmpty() {
       ['about_page', JSON.stringify(seedData.aboutPage)]
     );
   }
+
+  await ensureBrandSettings();
+}
+
+/** Keep EMBEDIXE brand/contact fields in sync without wiping CMS edits. */
+export async function ensureBrandSettings() {
+  const brand = {
+    name: seedData.siteSettings.name,
+    email: seedData.siteSettings.email,
+    phone: seedData.siteSettings.phone,
+    whatsapp: seedData.siteSettings.whatsapp,
+    instagram: seedData.siteSettings.instagram,
+    logoLight: seedData.siteSettings.logoLight,
+    logoDark: seedData.siteSettings.logoDark,
+    disciplines: seedData.siteSettings.disciplines,
+  };
+
+  const [rows] = await pool.query(
+    "SELECT setting_value FROM site_settings WHERE setting_key = 'site_config' LIMIT 1"
+  );
+
+  if (!rows.length) {
+    await pool.query(
+      'INSERT INTO site_settings (setting_key, setting_value) VALUES (?, ?)',
+      ['site_config', JSON.stringify({ ...seedData.siteSettings, ...brand })]
+    );
+  } else {
+    const current =
+      typeof rows[0].setting_value === 'string'
+        ? JSON.parse(rows[0].setting_value)
+        : rows[0].setting_value || {};
+    await pool.query(
+      "UPDATE site_settings SET setting_value = ? WHERE setting_key = 'site_config'",
+      [JSON.stringify({ ...current, ...brand })]
+    );
+  }
+
+  const [aboutRows] = await pool.query(
+    "SELECT setting_value FROM site_settings WHERE setting_key = 'about_page' LIMIT 1"
+  );
+  if (!aboutRows.length) {
+    await pool.query(
+      'INSERT INTO site_settings (setting_key, setting_value) VALUES (?, ?)',
+      ['about_page', JSON.stringify(seedData.aboutPage)]
+    );
+  }
+}
+
+/**
+ * Replace marketing content tables with the latest seed (EMBEDIXE portfolio/services).
+ * Run with: FORCE_RESEED=1 npm run seed
+ */
+export async function forceReseedContent() {
+  console.log('Force reseeding marketing content...');
+  await pool.query('DELETE FROM projects');
+  await pool.query('DELETE FROM service_categories');
+  await pool.query('DELETE FROM home_services');
+  await pool.query('DELETE FROM testimonials');
+  await pool.query('DELETE FROM pricing_packages');
+  await pool.query('DELETE FROM team_members');
+  await pool.query('DELETE FROM technologies');
+  await pool.query('DELETE FROM company_values');
+  await pool.query('DELETE FROM project_types');
+  await pool.query('DELETE FROM budget_ranges');
+  await pool.query('DELETE FROM articles');
+  await pool.query("DELETE FROM site_settings WHERE setting_key IN ('site_config', 'about_page')");
+  await seedIfEmpty();
+  await ensureBrandSettings();
+  console.log('Force reseed complete.');
 }
 
 /**
@@ -192,7 +261,11 @@ export async function ensureDatabase() {
   console.log('Creating/verifying database tables...');
   await runSchemaSql();
   await runMigrations();
-  await seedIfEmpty();
+  if (process.env.FORCE_RESEED === '1') {
+    await forceReseedContent();
+  } else {
+    await seedIfEmpty();
+  }
   console.log('Database ready.');
   return true;
 }

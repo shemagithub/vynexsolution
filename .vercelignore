@@ -1,0 +1,9 @@
+backend
+deploy/cpanel-backend
+deploy/*.zip
+.storybook
+storybook-static
+build
+.git
+.dev.vars
+backend/node_modules

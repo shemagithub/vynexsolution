@@ -42,8 +42,8 @@ export const Services = () => {
           opacity={0.7}
         />
         <ProjectHeader
-          title="Website Development, Systems Design & More"
-          description="From website development and systems design to mobile apps, IoT, and SEO — end-to-end solutions tailored to your business."
+          title="Web, Mobile, Integrations & Smart Systems"
+          description="EMBEDIXE delivers web development, mobile apps, SEO, hosting, payment gateways, SMS and email notifications, embedded system design, automation, and related technology services."
           linkLabel="Request a quote"
           url="/quote"
         />

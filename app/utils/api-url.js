@@ -1,7 +1,7 @@
 import config from '~/config.json';
 
 const PRODUCTION_API_URL = (
-  config.apiUrl || 'https://backend.vynexsoultions.com'
+  config.apiUrl || 'https://backend.peniel-quetravels.com'
 ).replace(/\/$/, '');
 
 const LOCAL_API_URL = 'http://localhost:4000';
